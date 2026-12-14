@@ -83,10 +83,20 @@ const audienceText = feature.audiences.map((audience) => audienceLabelTr[audienc
         <div class="shell feature-detail-layout">
           <div class="feature-detail-sections">
             {feature.sections.map((section, index) => (
-              <section class="feature-detail-section">
-                <span class="feature-card-index">{String(index + 1).padStart(2, "0")}</span>
-                <div><h2>{section.heading}</h2><p>{section.intro}</p><ul>{section.items.map((item) => <li>{item}</li>)}</ul></div>
-              </section>
+              <details class="feature-detail-section feature-accordion" open={index === 0}>
+                <summary class="feature-accordion-summary">
+                  <span class="feature-card-index">{String(index + 1).padStart(2, "0")}</span>
+                  <div class="feature-accordion-head">
+                    <h2>{section.heading}</h2>
+                    <span class="feature-accordion-count">{section.items.length} madde</span>
+                  </div>
+                  <span class="feature-accordion-toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="feature-accordion-body">
+                  <p>{section.intro}</p>
+                  <ul>{section.items.map((item) => <li>{item}</li>)}</ul>
+                </div>
+              </details>
             ))}
           </div>
           <aside class="feature-roadmap-aside">

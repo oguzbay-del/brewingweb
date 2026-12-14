@@ -80,8 +80,8 @@ const breadcrumbData = buildBreadcrumbList(breadcrumbItems);
               <h2 tabindex="-1">Nasıl <em>bira yapıyorsunuz?</em></h2>
               <p class="step-description">Doğru çalışma alanı, doğru bira yapma biçimiyle başlar.</p>
               <div class="choice-grid">
-                <label class="choice-card"><input type="radio" name="audience" value="home" aria-label="Ev biracısı planı" /><span class="choice-check" aria-hidden="true">✓</span><strong>Ev biracısıyım</strong><small>Reçeteler, demleme günleri ve parti öğrenimi için tek bir kişisel çalışma alanı.</small><span class="choice-meta">1 kullanıcı · planlanan 3 aylık deneme (etkin değil)</span></label>
-                <label class="choice-card"><input type="radio" name="audience" value="business" aria-label="Profesyonel bira üreticisi planı" /><span class="choice-check" aria-hidden="true">✓</span><strong>Profesyonel bir bira üreticisiyim</strong><small>Reçete standartları, üretim bağlamı ve parti kayıtları için bir ekip çalışma alanı.</small><span class="choice-meta">5+ kullanıcı · planlanan 1 aylık deneme (etkin değil)</span></label>
+                <label class="choice-card choice-card-home"><input type="radio" name="audience" value="home" aria-label="Ev biracısı planı" /><span class="choice-check" aria-hidden="true">✓</span><span class="choice-role-tag">Bireysel yol</span><strong>Ev biracısıyım</strong><small>Reçeteler, demleme günleri ve parti öğrenimi için tek bir kişisel çalışma alanı.</small><span class="choice-meta">1 kullanıcı · planlanan 3 aylık deneme (etkin değil)</span></label>
+                <label class="choice-card choice-card-business"><input type="radio" name="audience" value="business" aria-label="Profesyonel bira üreticisi planı" /><span class="choice-check" aria-hidden="true">✓</span><span class="choice-primary-tag">Birincil ticari yol</span><strong>Profesyonel bir bira üreticisiyim</strong><small>Reçete standartları, üretim bağlamı ve parti kayıtları için bir ekip çalışma alanı.</small><span class="choice-meta">5+ kullanıcı · planlanan 1 aylık deneme (etkin değil)</span></label>
               </div>
               <div class="choice-links"><a href={`${base}tr/homebrewers/`}>Ev biracılarını keşfedin ↗</a><a href={`${base}tr/breweries/`}>Bira üreticilerini keşfedin ↗</a></div>
               <p class="step-helper">Hangi yolun uygun olduğundan emin değil misiniz? <a href={`${base}tr/compare/`}>Ev ve bira üreticisi işlevlerini karşılaştırın</a>.</p>
@@ -134,6 +134,7 @@ const breadcrumbData = buildBreadcrumbList(breadcrumbItems);
         <aside class="wizard-summary" aria-live="polite">
           <p class="eyebrow">SEÇİMİNİZ</p><h2>Plan <em>özeti</em></h2>
           <dl><div><dt>Üretim türü</dt><dd id="summary-audience">Bir yol seçin</dd></div><div><dt>Kullanıcılar</dt><dd id="summary-seats">—</dd></div><div><dt>Süre</dt><dd id="summary-term">Aylık</dd></div><div><dt>Önerilen tasarruf</dt><dd id="summary-discount">%0</dd></div><div><dt>Deneme</dt><dd id="summary-trial">Bir yol seçin</dd></div></dl>
+          <p class="pricing-pending pricing-pending-compact">Fiyatlar henüz açıklanmadı.</p>
           <p class="summary-note">Yalnızca önerilen koşullar: Ev için planlanan üç aylık, bira üreticisi için planlanan bir aylık deneme vardır. Bu önizlemede iki deneme de etkin değildir.</p>
           <a href={`${base}tr/compare/`}>İşlevleri karşılaştırın ↗</a>
         </aside>

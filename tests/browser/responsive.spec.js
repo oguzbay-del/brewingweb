@@ -112,14 +112,14 @@ test("breadcrumb links are keyboard reachable on mobile", async ({ page }) => {
 });
 
 const activeNavigation = [
-  { route: "/homebrewers/", href: "/homebrewers/" },
-  { route: "/breweries/", href: "/breweries/" },
-  { route: "/how-it-works/", href: "/how-it-works/" },
-  { route: "/technical-principles/", href: "/technical-principles/" },
-  { route: "/faq/", href: "/faq/" },
-  { route: "/pricing/", href: "/pricing/" },
-  { route: "/features/", href: "/features/" },
-  { route: "/tr/features/", href: "/tr/features/" },
+  { route: "/homebrewers/", href: "/homebrewers/", desktop: true },
+  { route: "/breweries/", href: "/breweries/", desktop: true },
+  { route: "/how-it-works/", href: "/how-it-works/", desktop: true },
+  { route: "/technical-principles/", href: "/technical-principles/", desktop: false },
+  { route: "/faq/", href: "/faq/", desktop: false },
+  { route: "/pricing/", href: "/pricing/", desktop: true },
+  { route: "/features/", href: "/features/", desktop: true },
+  { route: "/tr/features/", href: "/tr/features/", desktop: true },
 ];
 
 for (const item of activeNavigation) {
@@ -128,8 +128,12 @@ for (const item of activeNavigation) {
     await page.goto(item.route, { waitUntil: "domcontentloaded" });
 
     const desktopCurrent = page.locator('.desktop-nav a[aria-current="page"]');
-    await expect(desktopCurrent).toHaveCount(1);
-    await expect(desktopCurrent).toHaveAttribute("href", item.href);
+    if (item.desktop) {
+      await expect(desktopCurrent).toHaveCount(1);
+      await expect(desktopCurrent).toHaveAttribute("href", item.href);
+    } else {
+      await expect(desktopCurrent).toHaveCount(0);
+    }
 
     const mobileCurrent = page.locator('.mobile-menu nav a[aria-current="page"]');
     await expect(mobileCurrent).toHaveCount(1);

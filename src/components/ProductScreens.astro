@@ -5,51 +5,556 @@ interface Props { page: string; lang: "en" | "tr" }
 const { page, lang } = Astro.props;
 const keys = placements[page] ?? [];
 const tr = lang === "tr";
+const items = keys.map((key) => {
+  const screen = screens[key];
+  const [title, caption] = screen[lang];
+  const src = import.meta.env.BASE_URL + "images/product/" + key + ".webp";
+  return {
+    key,
+    title,
+    caption,
+    src,
+    width: screen.width,
+    height: screen.height,
+    wide: screen.width > 1500,
+  };
+});
+const firstItem = items[0];
+const hasTabs = items.length > 1;
 ---
-{keys.length > 0 && <section id="product-screens" class="shell gallery" aria-labelledby="screen-title">
-  <div class="intro">
-    <p class="eyebrow">{tr ? "ÜRÜN TASARIMINDAN" : "FROM THE PRODUCT DESIGN"}</p>
-    <h2 id="screen-title">{tr ? "Ekranlarda iş akışı" : "The workflow on screen"}</h2>
-  </div>
-  <div class="frames">
-    {keys.map(key => {
-      const screen = screens[key];
-      const [title, caption] = screen[lang];
-      const src = import.meta.env.BASE_URL + "images/product/" + key + ".webp";
-      const wide = screen.width > 1500;
-      const truncated = key === "inv" || key === "fe" || key === "hw";
-      return <figure>
-        <div class="screen-frame">
-          <p class="screen-note">{tr ? "Kavram önizlemesi" : "Concept preview"} · {tr ? "Türkçe arayüz" : "Turkish interface"}</p>
-          {wide && <p class="pan-hint">{tr ? "Ayrıntılar için ekranı yatay kaydırın." : "Scroll the screen horizontally for details."}</p>}
-          <div class:list={["screen-crop", { "wide-screen": wide }]} tabindex={wide ? 0 : undefined} role={wide ? "region" : undefined} aria-label={wide ? title : undefined}><img src={src} width={screen.width} height={screen.height} alt={title} loading="lazy" decoding="async" /></div>
-          <a href={src} aria-label={tr ? title + " · Tam boy aç" : title + " · Open full size"}>{tr ? "Tam boy aç" : "Open full size"} ↗</a>
+{firstItem && (
+  <section id="product-screens" class="shell gallery" aria-labelledby="screen-title">
+    <div class="gallery-intro">
+      <p class="eyebrow">{tr ? "ÜRÜN TASARIMINDAN" : "FROM THE PRODUCT DESIGN"}</p>
+      <div class="gallery-head">
+        <h2 id="screen-title">{tr ? "Ekranlarda iş akışı" : "The workflow on screen"}</h2>
+        <p class="gallery-meta">
+          <span>{tr ? "Kavram önizlemesi" : "Concept preview"}</span>
+          <span aria-hidden="true">·</span>
+          <span>{tr ? "Türkçe ürün arayüzü" : "Turkish product interface"}</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="screen-showcase">
+      {hasTabs && (
+        <div
+          class="screen-tabs"
+          role="tablist"
+          aria-label={tr ? "Ürün ekranları" : "Product screens"}
+        >
+          {items.map((item, index) => (
+            <button
+              type="button"
+              id={`screen-tab-${item.key}`}
+              class="screen-tab"
+              role="tab"
+              aria-selected={index === 0 ? "true" : "false"}
+              aria-controls={`screen-panel-${item.key}`}
+              tabindex={index === 0 ? 0 : -1}
+              data-tab-index={index}
+            >
+              <span class="screen-tab-num">{String(index + 1).padStart(2, "0")}</span>
+              <span class="screen-tab-label">{item.title}</span>
+            </button>
+          ))}
         </div>
-        <figcaption><strong>{title}</strong><p>{caption}</p>{truncated && <p class="screen-note">{tr ? "Kaynak görselin alt bölümü eksik." : "The source image is cut off at the bottom."}</p>}</figcaption>
-      </figure>;
-    })}
-  </div>
-</section>}
+      )}
+
+      <div class="screen-panels">
+        {items.map((item, index) => (
+          <div
+            id={`screen-panel-${item.key}`}
+            class="screen-panel"
+            role={hasTabs ? "tabpanel" : undefined}
+            aria-labelledby={hasTabs ? `screen-tab-${item.key}` : undefined}
+            hidden={hasTabs ? index !== 0 : false}
+            data-panel-index={index}
+          >
+            <figure class="screen-card">
+              <div class="screen-frame">
+                <button
+                  type="button"
+                  class="screen-trigger"
+                  data-screen-index={index}
+                  aria-label={tr ? `${item.title} ekranını büyüt` : `Inspect ${item.title} screen`}
+                >
+                  <span class:list={["screen-crop", { "wide-screen": item.wide }]}>
+                    <img src={item.src} width={item.width} height={item.height} alt={item.title} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+                  </span>
+                  <span class="screen-zoom-hint" aria-hidden="true">{tr ? "Büyüt" : "Inspect"} ⤢</span>
+                </button>
+                {item.wide && (
+                  <p class="pan-hint">{tr ? "Mobilde ayrıntılar için görseli yatay kaydırabilir veya büyütebilirsiniz." : "Scroll horizontally or inspect to view wide details."}</p>
+                )}
+              </div>
+              <figcaption class="screen-caption">
+                <div class="screen-caption-copy">
+                  <strong>{item.title}</strong>
+                  <p>{item.caption}</p>
+                </div>
+                <a
+                  class="screen-raw-link"
+                  href={item.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={tr ? `${item.title} · Tam boy incele` : `${item.title} · Open full size`}
+                >
+                  {tr ? "Tam boy incele" : "Open full size"} <span aria-hidden="true">↗</span>
+                </a>
+              </figcaption>
+            </figure>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <dialog class="screen-dialog" aria-labelledby="screen-dialog-title">
+      <div class="screen-dialog-inner">
+        <header class="screen-dialog-header">
+          <div class="screen-dialog-titles">
+            <span class="screen-dialog-count" id="screen-dialog-count"></span>
+            <h3 id="screen-dialog-title">{firstItem.title}</h3>
+          </div>
+          <div class="screen-dialog-controls">
+            {items.length > 1 && (
+              <div class="screen-dialog-nav">
+                <button type="button" class="dialog-btn" data-dialog-prev aria-label={tr ? "Önceki ekran" : "Previous screen"}>←</button>
+                <button type="button" class="dialog-btn" data-dialog-next aria-label={tr ? "Sonraki ekran" : "Next screen"}>→</button>
+              </div>
+            )}
+            <a class="dialog-raw-link" href={firstItem.src} target="_blank" rel="noopener noreferrer" data-dialog-raw>
+              {tr ? "Yeni sekmede aç" : "Open full image"} <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="dialog-btn dialog-close" data-dialog-close aria-label={tr ? "Önizlemeyi kapat" : "Close preview"}>✕</button>
+          </div>
+        </header>
+        <div class="screen-dialog-media">
+          <img src={firstItem.src} alt={firstItem.title} data-dialog-img />
+        </div>
+        <p class="screen-dialog-caption" data-dialog-caption>{firstItem.caption}</p>
+      </div>
+    </dialog>
+
+    <script is:inline define:vars={{ items }}>
+      (() => {
+        const root = document.getElementById("product-screens");
+        if (!root) return;
+
+        const tabs = Array.from(root.querySelectorAll("[data-tab-index]"));
+        const panels = Array.from(root.querySelectorAll("[data-panel-index]"));
+
+        const selectTab = (index, focusTab = false) => {
+          if (!tabs.length || !panels.length) return;
+          const next = (index + tabs.length) % tabs.length;
+          tabs.forEach((tab, idx) => {
+            const active = idx === next;
+            tab.setAttribute("aria-selected", active ? "true" : "false");
+            tab.tabIndex = active ? 0 : -1;
+            if (active && focusTab) tab.focus();
+          });
+          panels.forEach((panel, idx) => {
+            panel.hidden = idx !== next;
+          });
+        };
+
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener("click", () => selectTab(idx));
+          tab.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowRight") {
+              event.preventDefault();
+              selectTab(idx + 1, true);
+            } else if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              selectTab(idx - 1, true);
+            } else if (event.key === "Home") {
+              event.preventDefault();
+              selectTab(0, true);
+            } else if (event.key === "End") {
+              event.preventDefault();
+              selectTab(tabs.length - 1, true);
+            }
+          });
+        });
+
+        const dialog = root.querySelector(".screen-dialog");
+        if (!(dialog instanceof HTMLDialogElement)) return;
+        const imgEl = dialog.querySelector("[data-dialog-img]");
+        const titleEl = dialog.querySelector("#screen-dialog-title");
+        const captionEl = dialog.querySelector("[data-dialog-caption]");
+        const countEl = dialog.querySelector("#screen-dialog-count");
+        const rawEl = dialog.querySelector("[data-dialog-raw]");
+        let current = 0;
+
+        const render = (index) => {
+          current = (index + items.length) % items.length;
+          const item = items[current];
+          if (imgEl instanceof HTMLImageElement) {
+            imgEl.src = item.src;
+            imgEl.alt = item.title;
+          }
+          if (titleEl) titleEl.textContent = item.title;
+          if (captionEl) captionEl.textContent = item.caption;
+          if (countEl) countEl.textContent = items.length > 1 ? `${current + 1} / ${items.length}` : "";
+          if (rawEl instanceof HTMLAnchorElement) rawEl.href = item.src;
+        };
+
+        root.querySelectorAll("[data-screen-index]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-screen-index") || "0");
+            render(idx);
+            dialog.showModal();
+          });
+        });
+
+        dialog.querySelector("[data-dialog-close]")?.addEventListener("click", () => dialog.close());
+        dialog.querySelector("[data-dialog-prev]")?.addEventListener("click", () => render(current - 1));
+        dialog.querySelector("[data-dialog-next]")?.addEventListener("click", () => render(current + 1));
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+        dialog.addEventListener("keydown", (event) => {
+          if (items.length <= 1) return;
+          if (event.key === "ArrowLeft") render(current - 1);
+          if (event.key === "ArrowRight") render(current + 1);
+        });
+      })();
+    </script>
+  </section>
+)}
 <style>
-  .gallery { margin-block: clamp(2.5rem,6vw,5.5rem); }
-  .intro { margin-bottom: 1.4rem; }
-  .frames { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:clamp(1rem,2vw,2rem); }
-  figure { margin:0; min-width:0; }
-  .screen-frame { min-inline-size:0; border-radius:14px; background:#e7e8e1; padding:12px; }
-  img { width:100%; height:auto; display:block; border-radius:6px; }
-  .screen-frame a { display:block; width:fit-content; margin:.5rem 0 0 auto; color:#233a30; text-decoration:underline; font-size:.87rem; }
-  .screen-note, .pan-hint { margin:0 0 .5rem; color:var(--ink); font-size:.87rem; }
-  .pan-hint { display:none; }
-  .screen-crop:focus-visible { outline:3px solid var(--focus-ring, #0066cc); outline-offset:2px; }
-  figcaption { padding:.8rem .1rem; }
-  figcaption strong { font-size:1.15rem; color:var(--ink); }
-  figcaption p { margin:.35rem 0 0; }
-  @media(max-width:600px) {
-    .frames { grid-template-columns:1fr; }
-    .screen-crop { min-inline-size:0; }
-    .screen-crop img { max-inline-size:100%; }
-    .wide-screen { overflow-x:auto; }
-    .wide-screen img { inline-size:860px; max-inline-size:none; }
-    .pan-hint { display:block; }
+  .gallery { margin-block: clamp(3rem, 6vw, 5.5rem); }
+  .gallery-intro { margin-bottom: 1.5rem; }
+  .gallery-intro .eyebrow { margin-bottom: .75rem; }
+  .gallery-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .75rem 1.5rem;
+  }
+  .gallery-head h2 { margin: 0; font-family: var(--display); font-weight: 650; }
+  .gallery-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 500;
+  }
+
+  .screen-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .screen-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: .45rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--sx-band, #F0EFEB);
+    width: fit-content;
+    max-width: 100%;
+  }
+  .screen-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    padding: .55rem 1.05rem;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: .925rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .screen-tab:hover {
+    color: var(--forest);
+    background: rgba(255, 255, 255, .55);
+  }
+  .screen-tab[aria-selected="true"] {
+    background: var(--surface, #fff);
+    border-color: rgba(11, 47, 38, .14);
+    color: var(--forest);
+    box-shadow: 0 2px 8px rgba(11, 47, 38, .08);
+  }
+  .screen-tab-num {
+    color: var(--amber);
+    font-family: var(--mono);
+    font-size: .78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .screen-tab:focus-visible {
+    outline: 3px solid var(--focus-ring, #0066cc);
+    outline-offset: 2px;
+  }
+
+  .screen-panels {
+    width: 100%;
+    max-width: 1040px;
+  }
+  .screen-panel[hidden] { display: none; }
+
+  .screen-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    min-width: 0;
+  }
+  .screen-frame {
+    min-inline-size: 0;
+    border-radius: var(--radius-panel, 24px);
+    background: var(--sx-band, #F0EFEB);
+    border: 1px solid var(--line);
+    padding: clamp(12px, 1.8vw, 20px);
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  .screen-card:hover .screen-frame {
+    border-color: rgba(11, 47, 38, .28);
+    box-shadow: var(--card-shadow);
+  }
+  .screen-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface, #fff);
+    cursor: zoom-in;
+    overflow: hidden;
+    text-align: left;
+  }
+  .screen-trigger:focus-visible {
+    outline: 3px solid var(--focus-ring, #0066cc);
+    outline-offset: 2px;
+  }
+  .screen-crop {
+    display: block;
+    width: 100%;
+    min-inline-size: 0;
+  }
+  .screen-crop img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+  .screen-zoom-hint {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: rgba(11, 47, 38, .9);
+    color: #F7F6F3;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    opacity: .92;
+    transition: opacity .16s ease, background .16s ease;
+    pointer-events: none;
+  }
+  .screen-trigger:hover .screen-zoom-hint,
+  .screen-trigger:focus-visible .screen-zoom-hint {
+    opacity: 1;
+    background: var(--forest);
+  }
+  .pan-hint {
+    display: none;
+    margin: .65rem 0 0;
+    color: var(--muted);
+    font-size: .8125rem;
+  }
+  .screen-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .75rem 2rem;
+    padding: 1.15rem .35rem 0;
+  }
+  .screen-caption-copy {
+    flex: 1 1 360px;
+    min-width: 0;
+  }
+  .screen-caption strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.175rem;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .screen-caption p {
+    margin: .3rem 0 0;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.6;
+  }
+  .screen-raw-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: .45rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface, #fff);
+    color: var(--forest);
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color .16s ease, color .16s ease, background .16s ease;
+  }
+  .screen-raw-link:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+    background: var(--sx-soft, #F4F3F0);
+  }
+
+  /* Accessible Lightbox Dialog */
+  .screen-dialog {
+    width: min(1100px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel, 24px);
+    background: var(--page, #F7F6F3);
+    color: var(--ink);
+    box-shadow: 0 28px 80px rgba(11, 47, 38, .28);
+  }
+  .screen-dialog::backdrop {
+    background: rgba(11, 47, 38, .72);
+    backdrop-filter: blur(4px);
+  }
+  .screen-dialog-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 24px 24px;
+  }
+  .screen-dialog-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+  }
+  .screen-dialog-titles {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-width: 0;
+  }
+  .screen-dialog-count {
+    color: var(--amber);
+    font-family: var(--mono);
+    font-size: .8125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .screen-dialog-header h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .screen-dialog-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .screen-dialog-nav {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .dialog-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface, #fff);
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .16s ease, border-color .16s ease;
+  }
+  .dialog-btn:hover {
+    background: var(--sx-soft, #F4F3F0);
+    border-color: var(--forest);
+  }
+  .dialog-raw-link {
+    color: var(--amber);
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 6px 4px;
+    white-space: nowrap;
+  }
+  .screen-dialog-media {
+    display: grid;
+    place-items: center;
+    background: var(--surface, #fff);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+    overflow: auto;
+    max-height: 70dvh;
+  }
+  .screen-dialog-media img {
+    display: block;
+    max-width: 100%;
+    max-height: 66dvh;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+  }
+  .screen-dialog-caption {
+    margin: 0;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 680px) {
+    .screen-tabs {
+      width: 100%;
+    }
+    .screen-tab {
+      flex: 1 1 auto;
+      justify-content: center;
+      font-size: .85rem;
+      padding: .5rem .8rem;
+    }
+    .screen-crop { min-inline-size: 0; }
+    .wide-screen { overflow-x: auto; }
+    .wide-screen img { inline-size: 760px; max-inline-size: none; }
+    .pan-hint { display: block; }
+    .screen-dialog-inner { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .screen-tab, .screen-frame, .screen-zoom-hint, .screen-raw-link, .dialog-btn { transition: none; }
   }
 </style>

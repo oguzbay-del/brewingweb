@@ -191,17 +191,10 @@ function readTag(html, start) {
 }
 
 function indexOfClosingTag(html, name, from) {
-  const needle = `</${name}`.toLowerCase();
-  const lower = html.toLowerCase();
-  let index = lower.indexOf(needle, from);
-  while (index !== -1) {
-    const char = html[index + needle.length];
-    if (char === undefined || char === '>' || char === '/' || /\s/.test(char)) {
-      return index;
-    }
-    index = lower.indexOf(needle, index + 1);
-  }
-  return -1;
+  const pattern = new RegExp(`</${name}(?=$|[>/\\s])`, 'gi');
+  pattern.lastIndex = from;
+  const match = pattern.exec(html);
+  return match ? match.index : -1;
 }
 
 function createTextToken(html, start, end) {

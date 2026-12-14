@@ -2,7 +2,16 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
 const dist = path.resolve("dist");
-const basePath = process.env.GITHUB_PAGES === "true" ? "/brewery" : "";
+const isGitHubPages =
+  process.env.GITHUB_PAGES === "true" || process.env.USE_GITHUB_PAGES === "true";
+const rawBase = process.env.SITE_BASE?.trim();
+const basePath = rawBase
+  ? rawBase === "/"
+    ? ""
+    : (rawBase.startsWith("/") ? rawBase : `/${rawBase}`).replace(/\/+$/, "")
+  : isGitHubPages
+    ? "/brewery"
+    : "";
 const failures = [];
 const checks = [];
 
@@ -133,7 +142,7 @@ for (const loc of sitemapLocs) {
 
 for (const file of htmlFiles) {
   const rel = path.relative(dist, file).replaceAll(path.sep, "/");
-  if (rel === "404.html") continue;
+  if (rel === "404.html" || rel === "tr/404/index.html" || rel === "tr/404.html") continue;
   const pagePath = rel === "index.html" ? "/" : rel.endsWith("/index.html") ? `/${rel.slice(0, -"index.html".length)}` : `/${rel}`;
   const pageUrl = new URL(`${basePath}${pagePath}`, siteOrigin);
   // Turkish routes are indexable on canonical production and excluded from preview sitemaps.
@@ -156,7 +165,7 @@ const forbidden = [
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   const rel = path.relative(dist, file).replaceAll(path.sep, "/");
-  if (rel === "404.html") continue;
+  if (rel === "404.html" || rel === "tr/404/index.html" || rel === "tr/404.html") continue;
   assert(html.includes("GRISTORA"), rel + ": visible GRISTORA brand is present");
   const isTr = rel.startsWith("tr/");
   // "demleme" is the ordinary Turkish word for brewing, so the legacy-brand check skips /tr/ pages.
@@ -423,6 +432,19 @@ assert(notFoundBreweriesIndex >= 0 && notFoundHomebrewersIndex > notFoundBreweri
 assert(/<a class=["']header-cta["'][^>]*href=["'][^"']*\/breweries\//.test(notFoundHtml), "404 page primary header CTA leads to Professional Breweries");
 assert(/<details class=["']mobile-menu["']/.test(notFoundHtml), "404 page provides the responsive mobile navigation");
 assert(/<nav aria-label=["']Mobile navigation["']/.test(notFoundHtml), "404 mobile navigation has an accessible name");
+
+const trNotFoundPath = await exists(path.join(dist, "tr", "404", "index.html"))
+  ? path.join(dist, "tr", "404", "index.html")
+  : path.join(dist, "tr", "404.html");
+const trNotFoundExists = await exists(trNotFoundPath);
+assert(trNotFoundExists, "tr/404 page exists");
+const trNotFoundHtml = trNotFoundExists ? await readFile(trNotFoundPath, "utf8") : "";
+assert(trNotFoundHtml.includes("GRISTORA"), "tr/404 page displays GRISTORA brand");
+const trNotFoundDesktopNav = trNotFoundHtml.match(/<nav class=["']desktop-nav["'][^>]*>([\s\S]*?)<\/nav>/)?.[1] || "";
+const trNotFoundBreweriesIndex = trNotFoundDesktopNav.indexOf(">Bira üreticileri<");
+const trNotFoundHomebrewersIndex = trNotFoundDesktopNav.indexOf(">Ev biracıları<");
+assert(trNotFoundBreweriesIndex >= 0 && trNotFoundHomebrewersIndex > trNotFoundBreweriesIndex, "tr/404 page keeps Professional Breweries before Homebrewers");
+assert(/<a class=["']header-cta["'][^>]*href=["'][^"']*\/tr\/breweries\//.test(trNotFoundHtml), "tr/404 page primary header CTA leads to Professional Breweries");
 
 const robots = robotsExists ? await readFile(robotsPath, "utf8") : "";
 const isCanonicalProduction = siteOrigin === "https://gristora.com";

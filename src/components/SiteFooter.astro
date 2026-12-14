@@ -1,14 +1,80 @@
 ---
-// Shared footer. `backText` and `backHref` set the back link.
+// Shared multi-column footer across all pages. `backText` and `backHref` set the return link.
 interface Props {
   backText?: string;
   backHref?: string;
   lang?: "en" | "tr";
+  home?: boolean;
 }
 const base = import.meta.env.BASE_URL;
-const { lang = "en" } = Astro.props;
+const { lang = "en", home = false } = Astro.props;
 const tr = lang === "tr";
 const root = tr ? `${base}tr/` : base;
-const { backText = tr ? "Ana sayfa ↑" : "Home ↑", backHref = root } = Astro.props;
+const {
+  backText = tr ? (home ? "Başa dön ↑" : "Ana sayfa ↑") : (home ? "Back to top ↑" : "Home ↑"),
+  backHref = home ? "#top" : root,
+} = Astro.props;
+
+const columns = [
+  {
+    title: tr ? "Ürün" : "Product",
+    links: [
+      { label: tr ? "Özellikler" : "All features", href: `${root}features/` },
+      { label: tr ? "Modüller" : "Modules", href: `${root}modules/` },
+      { label: tr ? "Nasıl çalışır?" : "How it works", href: `${root}how-it-works/` },
+      { label: tr ? "Teknik ilkeler" : "Technical principles", href: `${root}technical-principles/` },
+    ],
+  },
+  {
+    title: tr ? "İş akışları" : "Workflows",
+    links: [
+      { label: tr ? "Profesyonel üreticiler" : "Professional breweries", href: `${root}breweries/` },
+      { label: tr ? "Ev biracıları" : "Homebrewers", href: `${root}homebrewers/` },
+      { label: tr ? "Yolları karşılaştır" : "Compare paths", href: `${root}compare/` },
+    ],
+  },
+  {
+    title: tr ? "Planlar ve bilgi" : "Plans & info",
+    links: [
+      { label: tr ? "Planlar ve fiyatlandırma" : "Plans & pricing", href: `${root}pricing/` },
+      { label: tr ? "Planını yapılandır" : "Configure a plan", href: `${root}get-started/` },
+      { label: tr ? "Sık sorulan sorular" : "FAQ", href: `${root}faq/` },
+    ],
+  },
+];
 ---
-<footer class="site-footer"><div class="shell footer-main"><a class="wordmark footer-wordmark" href={root}><img class="brand-symbol" src={`${base}brand/gristora-symbol.svg`} alt="" aria-hidden="true" width="130" height="160" /><span class="wordmark-text">GRISTORA</span></a><p>{tr ? "Profesyonel bira üreticileri için demleme yazılımı; ev biracıları için ayrı bir yol." : "Brewing software for professional breweries, with a separate Homebrewers path."}</p><a class="back-top" href={backHref}>{backText}</a></div><div class="shell footer-bottom"><span>© {new Date().getFullYear()} GRISTORA</span><span>{tr ? "Bira yapma zanaatı için." : "Made for the craft of brewing."}</span></div></footer>
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div class="footer-brand">
+      <a class="wordmark footer-wordmark" href={home ? "#top" : root} aria-label={tr ? "GRISTORA ana sayfa" : "GRISTORA home"}>
+        <img class="brand-symbol" src={`${base}brand/gristora-symbol.svg`} alt="" aria-hidden="true" width="130" height="160" />
+        <span class="wordmark-text">GRISTORA</span>
+      </a>
+      <p class="footer-summary">
+        {tr
+          ? "Profesyonel bira üretim ekipleri için tasarlanan üretim yazılımı; ev biracıları için ayrı bir yol."
+          : "Brewing software designed for professional production teams, with a dedicated path for homebrewers."}
+      </p>
+    </div>
+    <nav class="footer-nav" aria-label={tr ? "Altbilgi gezinmesi" : "Footer navigation"}>
+      {columns.map((col) => (
+        <div class="footer-col">
+          <p class="footer-col-title">{col.title}</p>
+          <ul>
+            {col.links.map((item) => (
+              <li><a href={item.href}>{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  </div>
+  <div class="shell footer-bottom">
+    <div class="footer-legal">
+      <span>© {new Date().getFullYear()} GRISTORA</span>
+      <span aria-hidden="true">·</span>
+      <span>{tr ? "Bira yapma zanaatı için." : "Made for the craft of brewing."}</span>
+    </div>
+    <a class="back-top" href={backHref}>{backText}</a>
+  </div>
+</footer>

@@ -68,17 +68,23 @@ const breadcrumbData = buildBreadcrumbList(breadcrumbItems);
       <section class="plan-cards section-pad">
         <div class="shell plan-grid">
           <article class="plan-card plan-home">
-            <p class="eyebrow">01 · EV BİRACILARI</p>
+            <div class="plan-card-head">
+              <p class="eyebrow">01 · EV BİRACILARI</p>
+              <span class="plan-secondary-note">BİREYSEL YOL</span>
+            </div>
             <h2>Bir biracı. <em>Bir plan.</em></h2>
             <p class="plan-description">Reçeteler, bira hesaplamaları, demleme günü kayıtları ve her partiden öğrenmek için kişisel bir çalışma alanı.</p>
             <div class="plan-seat"><strong>1</strong><span>kullanıcı dahil</span></div>
             <ul><li>Bir bireysel hesap</li><li>Ev biracıları ürün yolu</li><li>Planlanan 3 aylık deneme · önizlemede etkin değil</li><li>Aylık, yıllık veya çok yıllı ödeme seçenekleri</li></ul>
             <p class="pricing-pending">Fiyatlar henüz açıklanmadı.</p>
-            <a class="button button-primary" href={`${base}tr/get-started/?audience=home`}>Ev planını keşfedin <span aria-hidden="true">→</span></a>
+            <a class="button plan-secondary-cta" href={`${base}tr/get-started/?audience=home`}>Ev planını keşfedin <span aria-hidden="true">→</span></a>
             <a class="text-link" href={`${base}tr/homebrewers/`}>Ev biracısı yolunu keşfedin</a>
           </article>
           <article class="plan-card plan-business">
-            <p class="eyebrow">02 · PROFESYONEL BİRA ÜRETİCİLERİ</p>
+            <div class="plan-card-head">
+              <p class="eyebrow">02 · PROFESYONEL BİRA ÜRETİCİLERİ</p>
+              <span class="plan-primary-badge">BİRİNCİL TİCARİ YOL</span>
+            </div>
             <h2>Tüm ekip için <em>geliştirildi.</em></h2>
             <p class="plan-description">Reçete standartları, üretim bağlamı ve parti kayıtları etrafında kurulmuş, paylaşılan profesyonel bir çalışma alanı.</p>
             <div class="plan-seat"><strong>5+</strong><span>kullanıcı · ekip kapasitesi beşer kişilik gruplarla artar</span></div>

@@ -67,17 +67,23 @@ const breadcrumbData = buildBreadcrumbList(breadcrumbItems);
       <section class="plan-cards section-pad">
         <div class="shell plan-grid">
           <article class="plan-card plan-home">
-            <p class="eyebrow">01 · HOME BREWERS</p>
+            <div class="plan-card-head">
+              <p class="eyebrow">01 · HOME BREWERS</p>
+              <span class="plan-secondary-note">INDIVIDUAL PATH</span>
+            </div>
             <h2>One brewer. <em>One plan.</em></h2>
             <p class="plan-description">A personal workspace for recipes, brewing calculations, brew-day records and learning from each batch.</p>
             <div class="plan-seat"><strong>1</strong><span>user included</span></div>
             <ul><li>One individual account</li><li>Homebrewing product path</li><li>Planned 3-month trial · not active in preview</li><li>Monthly or multi-year billing options</li></ul>
             <p class="pricing-pending">Monetary pricing will be announced after commercial approval.</p>
-            <a class="button button-primary" href={`${base}get-started/?audience=home`}>Explore Home plan <span aria-hidden="true">→</span></a>
+            <a class="button plan-secondary-cta" href={`${base}get-started/?audience=home`}>Explore Home plan <span aria-hidden="true">→</span></a>
             <a class="text-link" href={`${base}homebrewers/`}>Explore the Homebrewer path</a>
           </article>
           <article class="plan-card plan-business">
-            <p class="eyebrow">02 · PROFESSIONAL BREWERIES</p>
+            <div class="plan-card-head">
+              <p class="eyebrow">02 · PROFESSIONAL BREWERIES</p>
+              <span class="plan-primary-badge">PRIMARY COMMERCIAL PATH</span>
+            </div>
             <h2>Built for <em>the whole team.</em></h2>
             <p class="plan-description">A shared professional workspace built around recipe standards, production context and batch records.</p>
             <div class="plan-seat"><strong>5+</strong><span>users · add seats in groups of five</span></div>
