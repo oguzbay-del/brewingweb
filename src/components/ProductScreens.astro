@@ -247,15 +247,15 @@ const hasTabs = items.length > 1;
   .screen-showcase {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 20px;
   }
   .screen-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem;
-    padding: .45rem;
+    gap: 4px;
+    padding: 4px;
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 14px;
     background: var(--sx-band, #F0EFEB);
     width: fit-content;
     max-width: 100%;
@@ -263,28 +263,28 @@ const hasTabs = items.length > 1;
   .screen-tab {
     display: inline-flex;
     align-items: center;
-    gap: .55rem;
+    gap: 8px;
     min-height: 44px;
-    padding: .55rem 1.05rem;
+    padding: 8px 16px;
     border: 1px solid transparent;
-    border-radius: 11px;
+    border-radius: 10px;
     background: transparent;
     color: var(--muted);
     font-family: var(--sans);
     font-size: .925rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease;
+    transition: background .16s cubic-bezier(.22, 1, .36, 1), color .16s cubic-bezier(.22, 1, .36, 1), border-color .16s cubic-bezier(.22, 1, .36, 1), box-shadow .16s cubic-bezier(.22, 1, .36, 1);
   }
   .screen-tab:hover {
     color: var(--forest);
-    background: rgba(255, 255, 255, .55);
+    background: rgba(255, 255, 255, .6);
   }
   .screen-tab[aria-selected="true"] {
     background: var(--surface, #fff);
-    border-color: rgba(11, 47, 38, .14);
+    border-color: rgba(11, 47, 38, .12);
     color: var(--forest);
-    box-shadow: 0 2px 8px rgba(11, 47, 38, .08);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
   }
   .screen-tab-num {
     color: var(--amber);
@@ -312,11 +312,11 @@ const hasTabs = items.length > 1;
   }
   .screen-frame {
     min-inline-size: 0;
-    border-radius: var(--radius-panel, 24px);
+    border-radius: 20px;
     background: var(--sx-band, #F0EFEB);
     border: 1px solid var(--line);
-    padding: clamp(12px, 1.8vw, 20px);
-    transition: border-color .18s ease, box-shadow .18s ease;
+    padding: 12px;
+    transition: border-color .16s cubic-bezier(.22, 1, .36, 1), box-shadow .16s cubic-bezier(.22, 1, .36, 1);
   }
   .screen-card:hover .screen-frame {
     border-color: rgba(11, 47, 38, .28);
@@ -328,7 +328,7 @@ const hasTabs = items.length > 1;
     width: 100%;
     padding: 0;
     border: 0;
-    border-radius: 12px;
+    border-radius: 8px;
     background: var(--surface, #fff);
     cursor: zoom-in;
     overflow: hidden;
@@ -347,13 +347,13 @@ const hasTabs = items.length > 1;
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 10px;
+    border-radius: 8px;
   }
   .screen-zoom-hint {
     position: absolute;
-    right: 14px;
-    bottom: 14px;
-    padding: 7px 13px;
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 12px;
     border-radius: 999px;
     background: rgba(11, 47, 38, .9);
     color: #F7F6F3;
@@ -362,7 +362,7 @@ const hasTabs = items.length > 1;
     font-weight: 600;
     letter-spacing: .02em;
     opacity: .92;
-    transition: opacity .16s ease, background .16s ease;
+    transition: opacity .16s cubic-bezier(.22, 1, .36, 1), background .16s cubic-bezier(.22, 1, .36, 1);
     pointer-events: none;
   }
   .screen-trigger:hover .screen-zoom-hint,
@@ -372,7 +372,7 @@ const hasTabs = items.length > 1;
   }
   .pan-hint {
     display: none;
-    margin: .65rem 0 0;
+    margin: 12px 0 0;
     color: var(--muted);
     font-size: .8125rem;
   }
@@ -381,8 +381,8 @@ const hasTabs = items.length > 1;
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: .75rem 2rem;
-    padding: 1.15rem .35rem 0;
+    gap: 12px 32px;
+    padding: 16px 4px 0;
   }
   .screen-caption-copy {
     flex: 1 1 360px;
@@ -396,7 +396,7 @@ const hasTabs = items.length > 1;
     color: var(--ink);
   }
   .screen-caption p {
-    margin: .3rem 0 0;
+    margin: 4px 0 0;
     color: var(--muted);
     font-size: .95rem;
     line-height: 1.6;
@@ -404,10 +404,10 @@ const hasTabs = items.length > 1;
   .screen-raw-link {
     display: inline-flex;
     align-items: center;
-    gap: .35rem;
+    gap: 6px;
     flex-shrink: 0;
     min-height: 40px;
-    padding: .45rem 1rem;
+    padding: 8px 16px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--surface, #fff);
@@ -416,7 +416,7 @@ const hasTabs = items.length > 1;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
-    transition: border-color .16s ease, color .16s ease, background .16s ease;
+    transition: border-color .16s cubic-bezier(.22, 1, .36, 1), color .16s cubic-bezier(.22, 1, .36, 1), background .16s cubic-bezier(.22, 1, .36, 1);
   }
   .screen-raw-link:hover {
     border-color: var(--amber);

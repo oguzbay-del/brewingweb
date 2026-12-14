@@ -69,8 +69,9 @@ h1 em, h2 em { color: var(--amber); font-weight: 400; }
 .hero-intro { max-width: 475px; margin-bottom: 32px; color: var(--muted); font-size: 17px; line-height: 1.75; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 26px; }
 .button { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 22px; padding: 0 20px; font-size: 12px; font-weight: 700; letter-spacing: .1px; }
-.button-primary { background: var(--amber-fill); color: var(--amber-ink); transition: background .2s ease, transform .2s ease; }
-.button-primary:hover { background: #d98215; transform: translateY(-2px); }
+.button-primary { background: var(--amber-fill); color: var(--amber-ink); transition: background .16s cubic-bezier(.22, 1, .36, 1), transform .14s cubic-bezier(.22, 1, .36, 1); }
+.button-primary:hover { background: #ee9147; }
+.button-primary:active { transform: scale(.985); }
 .text-link { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-size: 12px; font-weight: 700; transition: color .2s ease; }
 .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 58px; color: #66685e; font-size: 11px; }
 .note-rule { width: 38px; height: 1px; background: #b6ad9d; }
@@ -395,7 +396,7 @@ h1 em, h2 em { color: var(--amber); font-weight: 400; }
   --sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Inter Variable", sans-serif;
   --amber-tint: #FBE9DA;
-  --card-shadow: 0 1px 2px rgba(11, 47, 38, .05), 0 8px 24px rgba(11, 47, 38, .05);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 8px 24px rgba(0, 0, 0, .05);
 }
 body { font-family: var(--sans); }
 h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -1.2px; }
@@ -408,8 +409,9 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; 
 .wordmark-text { font-family: var(--display); font-weight: 700; letter-spacing: 2px; }
 .desktop-nav { gap: clamp(20px, 2.2vw, 34px); padding: 0; border-radius: 0; background: transparent; }
 .desktop-nav a { color: #3f443f; }
-.header-cta { border: 0; border-radius: var(--radius-control); padding: 11px 20px; background: var(--amber-fill); color: var(--amber-ink); box-shadow: 0 4px 14px rgba(244, 162, 97, .28); transition: background .18s ease, transform .18s ease; }
-.header-cta:hover { background: #ee9147; transform: translateY(-1px); }
+.header-cta { border: 0; border-radius: var(--radius-control); padding: 11px 20px; background: var(--amber-fill); color: var(--amber-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 1px 2px rgba(0, 0, 0, .06); transition: background .16s cubic-bezier(.22, 1, .36, 1), transform .14s cubic-bezier(.22, 1, .36, 1); }
+.header-cta:hover { background: #ee9147; }
+.header-cta:active { transform: scale(.985); }
 .header-cta span { color: var(--amber-ink); }
 
 /* Hero: light editorial split with clean editorial eyebrow rule. */
@@ -421,7 +423,7 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; 
 
 /* Controls: pill buttons. */
 .button, .hero-actions .hero-secondary, .plan-card .button { border-radius: var(--radius-control); }
-.button-primary { box-shadow: 0 4px 14px rgba(244, 162, 97, .35); }
+.button-primary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 1px 2px rgba(0, 0, 0, .06); }
 .button-primary:hover { background: #ee9147; }
 .hero-actions .hero-secondary { border-color: transparent; background: var(--soft); }
 .hero-actions .hero-secondary:hover { border-color: transparent; background: #dedcd6; color: var(--ink); }

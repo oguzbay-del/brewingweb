@@ -7,20 +7,20 @@
   flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-card, 18px);
-  padding: 26px;
+  border-radius: var(--radius-card, 16px);
+  padding: 24px;
   box-shadow: var(--card-shadow);
-  transition: border-color .18s ease, transform .18s ease;
+  transition: border-color .16s cubic-bezier(.22, 1, .36, 1), background .16s cubic-bezier(.22, 1, .36, 1);
 }
-.module-card:hover { border-color: rgba(11, 47, 38, .28); transform: translateY(-2px); }
-.module-card h2 { font-size: 22px; margin: 10px 0 12px; }
+.module-card:hover { border-color: rgba(11, 47, 38, .32); background: #FCFBF9; }
+.module-card h2 { font-size: 22px; margin: 12px 0; }
 .module-card p { color: var(--muted); line-height: 1.65; }
-.module-status-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.module-status-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
 .module-status {
   display: inline-flex;
   align-items: center;
   border-radius: 8px;
-  padding: 5px 10px;
+  padding: 4px 12px;
   background: var(--soft);
   color: var(--ink);
   font-size: 12px;
