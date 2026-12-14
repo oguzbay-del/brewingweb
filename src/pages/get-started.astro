@@ -1,0 +1,220 @@
+---
+import PagePhoto from "../components/PagePhoto.astro";
+import FontPreload from "../components/FontPreload.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/global.css";
+import "../styles/pricing.css";
+import "../styles/stitch-layout.css";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { buildBreadcrumbList } from "../data/breadcrumbs";
+
+const base = import.meta.env.BASE_URL;
+const allowIndexing = new URL(import.meta.env.SITE).hostname === "gristora.com";
+const canonicalUrl = new URL(`${base}get-started/`, import.meta.env.SITE).href;
+const description = "Preview a proposed GRISTORA Homebrewer or Professional Brewery plan configuration. No account, trial, payment or request is created.";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Preview your GRISTORA plan",
+  description,
+  url: canonicalUrl,
+  inLanguage: "en",
+  isPartOf: { "@type": "WebSite", name: "GRISTORA", url: new URL(base, import.meta.env.SITE).href },
+};
+const breadcrumbItems = [{ name: "Home", url: new URL(base, import.meta.env.SITE).href }, { name: "Plans & pricing", url: new URL(`${base}pricing/`, import.meta.env.SITE).href }, { name: "Configure plan", url: canonicalUrl }];
+const breadcrumbData = buildBreadcrumbList(breadcrumbItems);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <FontPreload />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F7F6F3" />
+    <meta name="robots" content={allowIndexing ? "index, follow" : "noindex, nofollow"} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta name="description" content={description} />
+    <title>Preview Your Plan | GRISTORA</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GRISTORA" />
+    <meta property="og:title" content="Preview Your Plan | GRISTORA" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(`${base}social-card.png`, import.meta.env.SITE).href} />
+    <meta property="og:image:alt" content="GRISTORA — Brewing Intelligence" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Preview Your Plan | GRISTORA" />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(`${base}social-card.png`, import.meta.env.SITE).href} />
+    <meta name="twitter:image:alt" content="GRISTORA — Brewing Intelligence" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <SiteHeader />
+    <main id="main-content" class="wizard-page start-page shell">
+      <Breadcrumbs items={breadcrumbItems} />
+      <section class="wizard-intro">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR GRISTORA PLAN</p>
+        <h1>Build a plan <em>for your brewing setup.</em></h1>
+        <p>Choose how you brew, how many people need access and a billing term. You can review your choices here without starting a subscription or sending a quote request.</p>
+      </section>
+      <div class="page-photo-band"><PagePhoto name="get-started-hero" lang="en" eager /></div>
+
+      <section class="wizard-layout" aria-label="Plan configuration">
+        <div class="wizard-main">
+          <ol class="wizard-progress" aria-label="Configuration steps">
+            <li class="is-current" data-progress="1"><span>01</span><small>Your path</small></li>
+            <li data-progress="2"><span>02</span><small>Team size</small></li>
+            <li data-progress="3"><span>03</span><small>Billing</small></li>
+            <li data-progress="4"><span>04</span><small>Review</small></li>
+          </ol>
+
+          <form id="plan-wizard" novalidate>
+            <section class="wizard-step" data-step="1">
+              <p class="step-kicker">STEP 01 OF 04</p>
+              <h2 tabindex="-1">How do you <em>brew?</em></h2>
+              <p class="step-description">The right workspace starts with the right kind of brewing.</p>
+              <div class="choice-grid">
+                <label class="choice-card"><input type="radio" name="audience" value="home" aria-label="Homebrewer plan" /><span class="choice-check" aria-hidden="true">✓</span><strong>I'm a homebrewer</strong><small>One personal workspace for recipes, brew days and batch learning.</small><span class="choice-meta">1 user · planned 3-month trial (not active)</span></label>
+                <label class="choice-card"><input type="radio" name="audience" value="business" aria-label="Professional Brewery plan" /><span class="choice-check" aria-hidden="true">✓</span><strong>I'm a professional brewery</strong><small>A team workspace for recipe standards, production context and batch records.</small><span class="choice-meta">5+ users · planned 1-month trial (not active)</span></label>
+              </div>
+              <div class="choice-links"><a href={`${base}homebrewers/`}>Explore Homebrewers ↗</a><a href={`${base}breweries/`}>Explore Breweries ↗</a></div>
+              <p class="step-helper">Not sure which path fits? <a href={`${base}compare/`}>Compare Home and Brewery functions</a>.</p>
+            </section>
+
+            <section class="wizard-step" data-step="2" hidden>
+              <p class="step-kicker">STEP 02 OF 04</p>
+              <h2 tabindex="-1">Who needs <em>access?</em></h2>
+              <p class="step-description" id="seat-description">Choose the number of people who need a seat.</p>
+              <div id="home-seat" class="seat-fixed" hidden><strong>1</strong><span>Individual user included in the Home plan.</span></div>
+              <fieldset id="business-seats" class="seat-options" hidden>
+                <legend>Choose your team size</legend>
+                <label><input type="radio" name="seats" value="5" aria-label="5 users" checked /><span>5 <small>users</small></span></label>
+                <label><input type="radio" name="seats" value="10" aria-label="10 users" /><span>10 <small>users</small></span></label>
+                <label><input type="radio" name="seats" value="15" aria-label="15 users" /><span>15 <small>users</small></span></label>
+                <label><input type="radio" name="seats" value="20" aria-label="20 users" /><span>20 <small>users</small></span></label>
+                <label><input type="radio" name="seats" value="20+" aria-label="More than 20 users" /><span>20+ <small>custom plan</small></span></label>
+              </fieldset>
+              <div class="contact-tier" id="contact-tier" hidden><strong>More than 20 people?</strong><p>Standard billing terms do not apply to this team size. Continue to see your plan summary.</p></div>
+              <p class="step-helper"><a href={`${base}compare/`}>Review the Home and Brewery function comparison</a>.</p>
+            </section>
+
+            <section class="wizard-step" data-step="3" hidden>
+              <p class="step-kicker">STEP 03 OF 04</p>
+              <h2 tabindex="-1">Choose your <em>billing term.</em></h2>
+              <p class="step-description">Proposed discounts are shown against the monthly reference rate. Final commercial terms are not yet approved.</p>
+              <fieldset class="billing-options">
+                <legend>Billing frequency</legend>
+                <label><input type="radio" name="term" value="monthly" aria-label="Monthly billing" checked /><span><strong>Monthly</strong><small>Flexible month-to-month</small><b>0% proposed saving</b></span></label>
+                <label><input type="radio" name="term" value="annual" aria-label="Annual billing" /><span><strong>Annually</strong><small>One-year commitment</small><b>15% proposed saving</b></span></label>
+                <label><input type="radio" name="term" value="two-year" aria-label="Two-year billing" /><span><strong>2 years</strong><small>Two-year commitment</small><b>25% proposed saving</b></span></label>
+                <label><input type="radio" name="term" value="three-year" aria-label="Three-year billing" /><span><strong>3 years</strong><small>Three-year commitment</small><b>35% proposed saving</b></span></label>
+              </fieldset>
+              <div class="trial-note" id="trial-note">Proposed trial terms only; no trial is active in this preview.</div>
+              <div class="contact-tier" id="custom-billing" hidden><strong>Custom team plan</strong><p>For teams above 20, billing terms and pricing are prepared individually.</p></div>
+            </section>
+
+            <section class="wizard-step" data-step="4" hidden>
+              <p class="step-kicker">STEP 04 OF 04</p>
+              <h2 tabindex="-1">Review your <em>plan.</em></h2>
+              <p class="step-description">Review your brewing path, team size and billing term below. This summary does not send a quote request.</p>
+              <dl class="review-list"><div><dt>Brewing path</dt><dd id="review-audience">—</dd></div><div><dt>Users</dt><dd id="review-seats">—</dd></div><div><dt>Billing</dt><dd id="review-term">—</dd></div><div><dt>Proposed saving</dt><dd id="review-discount">—</dd></div><div><dt>Trial</dt><dd id="review-trial">—</dd></div><div><dt>Intended payment method</dt><dd>Credit or debit card · not collected here</dd></div></dl>
+              <p class="step-helper">You can go back to change any choice. <a href={`${base}pricing/`}>Review all plans and terms</a>.</p>
+            </section>
+
+            <div class="wizard-controls"><button type="button" class="wizard-back" id="wizard-back" disabled>Back</button><button type="button" class="button button-primary wizard-next" id="wizard-next" disabled>Continue <span aria-hidden="true">→</span></button></div>
+            <p class="wizard-feedback" id="wizard-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <aside class="wizard-summary" aria-live="polite">
+          <p class="eyebrow">YOUR SELECTION</p><h2>Plan <em>summary</em></h2>
+          <dl><div><dt>Brewing path</dt><dd id="summary-audience">Choose a path</dd></div><div><dt>Users</dt><dd id="summary-seats">—</dd></div><div><dt>Term</dt><dd id="summary-term">Monthly</dd></div><div><dt>Proposed saving</dt><dd id="summary-discount">0%</dd></div><div><dt>Trial</dt><dd id="summary-trial">Choose a path</dd></div></dl>
+          <p class="summary-note">Proposed terms only: Home has a planned three-month trial; Brewery has a planned one-month trial. Neither trial is active in this preview.</p>
+          <a href={`${base}compare/`}>Compare functions ↗</a>
+        </aside>
+      </section>
+    </main>
+    <SiteFooter />
+    <script>
+      // @ts-nocheck
+      const form = document.querySelector("#plan-wizard");
+      if (form) {
+        let step = 1;
+        const searchAudience = new URLSearchParams(window.location.search).get("audience");
+        const state = { audience: searchAudience === "business" ? "business" : searchAudience === "home" ? "home" : "", seats: "5", term: "monthly" };
+        const discounts = { monthly: "0%", annual: "15%", "two-year": "25%", "three-year": "35%" };
+        const termNames = { monthly: "Monthly", annual: "Annual", "two-year": "2 years", "three-year": "3 years" };
+        const byId = (id) => {
+          const element = document.getElementById(id);
+          if (!element) throw new Error("Missing wizard element: " + id);
+          return element;
+        };
+        const update = () => {
+          form.querySelectorAll("[data-step]").forEach((panel) => { panel.hidden = Number(panel.dataset.step) !== step; });
+          document.querySelectorAll("[data-progress]").forEach((item) => {
+            const n = Number(item.dataset.progress);
+            item.classList.toggle("is-current", n === step);
+            item.classList.toggle("is-complete", n < step);
+            if (n === step) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current");
+          });
+          byId("wizard-back").disabled = step === 1;
+          byId("home-seat").hidden = state.audience !== "home";
+          byId("business-seats").hidden = state.audience !== "business";
+          byId("contact-tier").hidden = state.seats !== "20+";
+          byId("custom-billing").hidden = state.seats !== "20+";
+          form.querySelector(".billing-options").hidden = state.seats === "20+";
+          byId("seat-description").textContent = state.audience === "home" ? "The Home plan is designed for one individual brewer." : "Choose the number of people who need a seat.";
+          byId("trial-note").textContent = state.audience === "home" ? "Planned Home trial: three months. Not active in this preview." : "Planned Professional Brewery trial: one month. Not active in this preview.";
+          byId("summary-audience").textContent = state.audience ? (state.audience === "home" ? "Homebrewer" : "Professional Brewery") : "Choose a path";
+          byId("summary-seats").textContent = state.audience === "home" ? "1 user" : state.audience === "business" ? (state.seats === "20+" ? "20+ · custom quote" : state.seats + " users") : "—";
+          byId("summary-term").textContent = state.seats === "20+" ? "Custom quote" : termNames[state.term];
+          byId("summary-discount").textContent = state.seats === "20+" ? "—" : discounts[state.term];
+          byId("summary-trial").textContent = state.audience === "home" ? "3 months" : state.audience === "business" ? "1 month" : "Choose a path";
+          byId("review-audience").textContent = state.audience === "home" ? "Homebrewer" : "Professional Brewery";
+          byId("review-seats").textContent = state.audience === "home" ? "1 user" : (state.seats === "20+" ? "20+ users · custom quote" : state.seats + " users");
+          byId("review-term").textContent = state.seats === "20+" ? "Custom quote" : termNames[state.term];
+          byId("review-discount").textContent = state.seats === "20+" ? "To be agreed" : discounts[state.term];
+          byId("review-trial").textContent = state.audience === "home" ? "3 months" : "1 month";
+          byId("wizard-next").disabled = step === 4 || (step === 1 && !state.audience);
+          const nextIsSummary = step === 3 || (step === 2 && state.seats === "20+");
+          byId("wizard-next").hidden = step === 4;
+          byId("wizard-next").textContent = nextIsSummary ? "View plan summary" : "Continue";
+          if (!(step === 4 && state.seats === "20+")) byId("wizard-feedback").textContent = "";
+        };
+        form.querySelectorAll('input[name="audience"]').forEach((input) => input.addEventListener("change", () => {
+          state.audience = input.value;
+          state.seats = "5";
+          form.querySelector('input[name="seats"][value="5"]').checked = true;
+          update();
+        }));
+        form.querySelectorAll('input[name="seats"]').forEach((input) => input.addEventListener("change", () => { state.seats = input.value; update(); }));
+        form.querySelectorAll('input[name="term"]').forEach((input) => input.addEventListener("change", () => { state.term = input.value; update(); }));
+        byId("wizard-next").addEventListener("click", () => {
+          if (step < 4) {
+            step = step === 2 && state.seats === "20+" ? 4 : step + 1;
+            update();
+            if (step === 4 && state.seats === "20+") byId("wizard-feedback").textContent = "This is custom-quote guidance only. No contact request has been sent.";
+            const heading = document.querySelector(".wizard-step:not([hidden]) h2");
+            if (heading) heading.focus();
+          }
+        });
+        byId("wizard-back").addEventListener("click", () => {
+          if (step > 1) {
+            step = step === 4 && state.seats === "20+" ? 2 : step - 1;
+            update();
+            document.querySelector(".wizard-step:not([hidden]) h2")?.focus();
+          }
+        });
+        if (state.audience) {
+          const selected = form.querySelector('input[name="audience"][value="' + state.audience + '"]');
+          if (selected) selected.checked = true;
+        }
+        update();
+      }
+    </script>
+  </body>
+</html>

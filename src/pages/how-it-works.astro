@@ -1,0 +1,132 @@
+---
+import ProductScreens from "../components/ProductScreens.astro";
+import PagePhoto from "../components/PagePhoto.astro";
+import FontPreload from "../components/FontPreload.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/global.css";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { buildBreadcrumbList } from "../data/breadcrumbs";
+import "../styles/audience-pages.css";
+import "../styles/learning-pages.css";
+import "../styles/stitch-layout.css";
+
+const base = import.meta.env.BASE_URL;
+const allowIndexing = new URL(import.meta.env.SITE).hostname === "gristora.com";
+const canonicalUrl = new URL(`${base}how-it-works/`, import.meta.env.SITE).href;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "How GRISTORA works",
+  description: "The planned product direction prioritises professional brewery workflows, with a separate planned homebrewing journey.",
+  url: canonicalUrl,
+  inLanguage: "en",
+  isPartOf: { "@type": "WebSite", name: "GRISTORA", url: new URL(base, import.meta.env.SITE).href },
+};
+const homeSteps = [
+  { title: "Recipe design", body: "Define the beer, style, ingredients, equipment and batch size.", href: "features/recipe-design/", label: "Recipe design" },
+  { title: "Ingredients and water", body: "Bring fermentables, hops, yeast, water and mash assumptions into one recipe context.", href: "features/water-mash-yeast/", label: "Water, mash & yeast" },
+  { title: "Calculations", body: "Understand estimates through explicit methods, inputs, units and assumptions.", href: "features/brewing-calculations/", label: "Brewing calculations" },
+  { title: "Brew day", body: "Keep planned targets distinct from actual quantities, times, temperatures and measurements.", href: "features/brew-day/", label: "Brew-day records" },
+  { title: "Fermentation", body: "Review batch observations; planned read-only device readings may add context after implementation and validation.", href: "features/fermentation-monitoring/", label: "Fermentation" },
+  { title: "Batch review", body: "Review actual results and tasting notes to inform the next recipe iteration.", href: "features/analytics-reports/", label: "Batch insights" },
+];
+const businessSteps = [
+  { title: "Recipe review", body: "Establish the recipe definition, target values and version context for the batch.", href: "features/recipe-design/", label: "Recipe management" },
+  { title: "Production planning", body: "Plan production tasks and equipment use within the Business workflow.", href: "features/planning-scheduling/", label: "Planning & scheduling" },
+  { title: "Batch records", body: "Connect the recipe reference with planned and actual measurements, quantities and operator notes.", href: "features/brew-day/", label: "Production records" },
+  { title: "Vessel observations", body: "Keep fermentation and vessel observations in context with the batch.", href: "features/fermentation-monitoring/", label: "Fermentation & tracking" },
+  { title: "Quality and traceability", body: "Relate quality results and material lots to the production record.", href: "features/quality-laboratory/", label: "Quality & laboratory" },
+];
+const breadcrumbItems = [{ name: "Home", url: new URL(base, import.meta.env.SITE).href }, { name: "How it works", url: canonicalUrl }];
+const breadcrumbData = buildBreadcrumbList(breadcrumbItems);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <FontPreload />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F7F6F3" />
+    <meta name="robots" content={allowIndexing ? "index, follow" : "noindex, nofollow"} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta name="description" content="Explore GRISTORA's planned professional brewery workflow and separate planned homebrewing journey." />
+    <title>Professional Brewery Workflows & Homebrewing | GRISTORA</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GRISTORA" />
+    <meta property="og:title" content="Professional Brewery Workflows & Homebrewing | GRISTORA" />
+    <meta property="og:description" content="Planned professional brewery workflows first, with a separate planned homebrewing path." />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Professional Brewery Workflows & Homebrewing | GRISTORA" />
+    <meta name="twitter:description" content="Professional brewery workflows first, with a separate homebrewing path." />
+    <meta property="og:image" content={new URL(`${base}social-card.png`, import.meta.env.SITE).href} />
+    <meta property="og:image:alt" content="GRISTORA — Brewing Intelligence" />
+    <meta name="twitter:image" content={new URL(`${base}social-card.png`, import.meta.env.SITE).href} />
+    <meta name="twitter:image:alt" content="GRISTORA — Brewing Intelligence" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <SiteHeader current="how-it-works" />
+    <main id="main-content" class="how-page">
+      <Breadcrumbs items={breadcrumbItems} />
+      <section class="shell explain-page-hero">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PLANNED WORKFLOWS · TWO AUDIENCES</p>
+        <h1>Different brewing days. <em>Clearer information.</em></h1>
+        <p>The journeys below describe the intended product direction. Professional brewery teams are the primary audience; Homebrewers have a separate, secondary workflow.</p>
+      </section>
+      <div class="page-photo-band"><PagePhoto name="how-it-works-hero" lang="en" eager /></div>
+      <section class="explain-audience-section explain-business-section section-pad" id="business-workflow">
+        <div class="shell">
+          <div class="explain-section-head"><div><p class="eyebrow"><span class="eyebrow-line"></span> 01 · PROFESSIONAL BREWERIES</p><h2>Planned: from recipe review to <em>production records.</em></h2></div><p>A planned workspace for teams that need shared context around recipes, batches, vessels and quality records.</p></div>
+          <figure class="visual-diagram"><img src={`${base}images/diagrams/brewery-record-chain.svg`} width="960" height="520" alt="Brewery record model linking recipe version, batch record, ingredient lots, vessel events and quality records." loading="lazy" /><figcaption>Record relationships in a brewery</figcaption></figure>
+          <ol class="explain-flow">
+            {businessSteps.map((step, index) => <li class="explain-flow-item"><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{step.title}</h3><p>{step.body}</p><a href={`${base}${step.href}`}>{step.label} <span aria-hidden="true">↗</span></a></div></li>)}
+          </ol>
+          <div class="scope-inline"><strong>Scope boundary</strong><p>GRISTORA is not a general ERP. Sales, customer orders, distribution/shipping, keg tracking at customer sites and keg deposits, CRM and accounting are outside the product scope.</p></div>
+          <a class="text-link explain-audience-link" href={`${base}breweries/`}>Explore the Professional Breweries page <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+      <ProductScreens page="how-it-works" lang="en" />
+      <section class="explain-audience-section section-pad" id="home-workflow">
+        <div class="shell">
+          <div class="explain-section-head"><div><p class="eyebrow"><span class="eyebrow-line"></span> 02 · HOMEBREWERS</p><h2>Planned: from recipe idea to <em>batch learning.</em></h2></div><p>A planned workflow for the brewer who designs, makes, measures and reviews their own batches.</p></div>
+          <figure class="visual-diagram"><img src={`${base}images/diagrams/homebrew-learning-loop.svg`} width="960" height="520" alt="Five-stage homebrewing learning loop: recipe, ingredients, brew day, fermentation and batch review." loading="lazy" /><figcaption>A repeatable learning loop</figcaption></figure>
+          <ol class="explain-flow">
+            {homeSteps.map((step, index) => <li class="explain-flow-item"><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{step.title}</h3><p>{step.body}</p><a href={`${base}${step.href}`}>{step.label} <span aria-hidden="true">↗</span></a></div></li>)}
+          </ol>
+          <a class="text-link explain-audience-link" href={`${base}homebrewers/`}>Explore the Homebrewers page <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+      <section class="audience-comparison-section section-pad" id="audience-comparison">
+        <div class="shell">
+          <div class="section-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span> BUSINESS AND HOME · SIDE BY SIDE</p>
+            <h2>One product. <em>Two distinct workflows.</em></h2>
+            <p>This comparison explains the different information needs and records.</p>
+          </div>
+          <p class="comparison-scroll-hint">On narrow screens, swipe or scroll horizontally to compare both columns.</p>
+          <div class="role-table-wrap" role="region" aria-label="Scrollable comparison of Professional Breweries and Homebrewers workflows" tabindex="0">
+            <table class="role-table audience-comparison-table">
+              <thead>
+                <tr><th scope="col">Dimension</th><th scope="col">Professional Breweries</th><th scope="col">Homebrewers</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Primary user</th><td>Brewing teams that need shared production context across recipes, batches, vessels and quality records.</td><td>An individual brewer making, measuring and reviewing personal batches.</td></tr>
+                <tr><th scope="row">Core unit of work</th><td>A recipe version and the production batch that references it.</td><td>A recipe and the personal batch made from it.</td></tr>
+                <tr><th scope="row">Typical records</th><td>Recipe version, batch plan and actuals, ingredient lots, vessel events, quality and laboratory records.</td><td>Recipe and targets, ingredients and water, brew-day actuals, fermentation observations, tasting and review.</td></tr>
+                <tr><th scope="row">Measurement context</th><td>Production measurements, vessel observations and laboratory results, with method, unit, source and operator context.</td><td>Manual readings are the starting point. Read-only device inputs are planned and depend on implementation, testing and validation; supported readings are intended to retain source, unit and timestamp.</td></tr>
+                <tr><th scope="row">Main question</th><td>What happened across this batch, where did actuals differ, and which records explain the outcome?</td><td>What happened in this brew, and what might I change next time?</td></tr>
+                <tr><th scope="row">Scope boundary</th><td>Brewing-specific production records—not sales, orders, shipping, CRM, accounting or a general ERP.</td><td>Personal brewing and learning—not professional multi-batch production operations.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+  </body>
+</html>
